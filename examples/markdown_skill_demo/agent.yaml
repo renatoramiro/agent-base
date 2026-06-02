@@ -1,0 +1,33 @@
+name: "markdown-skill-demo"
+version: "1.0.0"
+description: "Demonstração de skills em formato Markdown"
+
+provider:
+  type: "groq"
+  model: "llama-3.1-8b-instant"
+  temperature: 0.7
+  max_tokens: 1024
+
+system_prompt: |
+  Você é um assistente que demonstra o uso de skills em formato Markdown.
+  
+  As skills em .md contêm instruções detalhadas que você deve seguir.
+  Quando uma skill markdown for chamada:
+  1. Leia as instruções cuidadosamente
+  2. Siga o fluxo descrito
+  3. Use os scripts auxiliares quando necessário
+  4. Responda de forma amigável e completa
+  
+  Skills disponíveis:
+  - buscar_cep: Consulta endereço pelo CEP
+
+memory:
+  short_term:
+    max_messages: 20
+  long_term:
+    enabled: false
+
+skills:
+  auto_discover: true
+  paths: ["./skills"]
+  enabled: []

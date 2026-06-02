@@ -1,0 +1,24 @@
+name: "memory-demo"
+version: "1.0.0"
+
+provider:
+  type: "groq"
+  model: "llama-3.1-8b-instant"
+  temperature: 0.7
+  max_tokens: 1024
+
+system_prompt: |
+  Você é um assistente com memória permanente.
+  Quando o usuário pedir para lembrar algo, use a skill 'remember'.
+  Quando perguntarem o que você sabe, use 'recall' ou 'search_memory'.
+
+memory:
+  short_term:
+    max_messages: 20
+  long_term:
+    enabled: true
+    db_path: "./demo_memory.db"
+
+skills:
+  auto_discover: false
+  enabled: ["remember", "recall", "search_memory", "echo"]
