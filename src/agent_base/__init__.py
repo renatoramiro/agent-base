@@ -1,5 +1,6 @@
 """Agent Base - Harness para agentes LLM."""
 
+from .adapters import WhatsAppAdapter
 from .config import AgentConfig, Settings, load_agent_config
 from .core.agent import BaseAgent
 from .core.session import Session, SessionManager
@@ -14,6 +15,7 @@ from .skills.registry import GLOBAL_REGISTRY, SkillRegistry
 __all__ = [
     "AgentConfig",
     "BaseAgent",
+    "WhatsAppAdapter",
     "Session",
     "SessionManager",
     "MemoryEntry",

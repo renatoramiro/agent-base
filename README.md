@@ -318,7 +318,42 @@ agent-base run .
 # > Liste produtos vencendo essa semana
 ```
 
-## 🚧 Roadmap
+## � WhatsApp Integration (Evolution API)
+
+Integração nativa com WhatsApp via [Evolution API](https://doc.evolution-api.com/).
+
+### Instalação
+
+```bash
+pip install -e ".[whatsapp]"
+```
+
+### Uso
+
+```bash
+# 1. Configure variáveis de ambiente
+export EVOLUTION_BASE_URL="https://evolution.seuservidor.com"
+export EVOLUTION_INSTANCE="nome_da_instancia"
+export EVOLUTION_API_KEY="sua_api_key"
+
+# 2. Inicie o servidor
+whatsapp-bot --config agent.yaml --port 8000
+
+# 3. Configure webhook (opcional)
+whatsapp-bot --setup-webhook --webhook-url https://seubot.com/webhook/whatsapp
+```
+
+Veja exemplo completo em `examples/whatsapp_bot/`.
+
+### API Endpoints
+
+| Endpoint | Descrição |
+|----------|-----------|
+| `POST /webhook/whatsapp` | Recebe mensagens do WhatsApp |
+| `POST /send` | Envia mensagem manualmente |
+| `GET /status` | Status da conexão WhatsApp |
+
+## �🚧 Roadmap
 
 - [x] Core + Config + Groq
 - [x] Short-term Memory
@@ -327,7 +362,7 @@ agent-base run .
 - [x] Exemplos (hello_world, memory, supermarket)
 - [x] Polish (logs, CLI, README)
 - [x] **Markdown Skills (SKILL.md)** ⭐ Novo!
-- [ ] WhatsApp Integration (Evolution API)
+- [x] **WhatsApp Integration (Evolution API)** ⭐ Novo!
 - [ ] Async support
 - [ ] Streaming responses
 - [ ] More providers (Ollama, OpenAI)
